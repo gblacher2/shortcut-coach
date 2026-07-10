@@ -45,7 +45,7 @@ let shortcuts = loaded.catalog.shortcuts
 // ---------------------------------------------------------------------------
 
 print("\n📋 Catalog decode checks")
-check("Total shortcut count == 55", shortcuts.count == 55)
+check("Total shortcut count == 102", shortcuts.count == 102)
 check("Karabiner shortcut count == 10",
       shortcuts.filter { $0.source == "Karabiner" }.count == 10)
 
@@ -186,6 +186,64 @@ check("Ctrl+Backspace matches control and backspace (127)",
 let cmdBacktick = makeDummyShortcut(shortcut: "Command + `")
 check("Cmd+Backtick matches command and backtick",
       cmdBacktick.matches(flags: .command, charsIgnoringModifiers: "`"))
+
+// ---------------------------------------------------------------------------
+// 7 — Catalog integrity tests
+// ---------------------------------------------------------------------------
+
+print("\n🔒 Catalog integrity checks")
+
+// Check for duplicate IDs
+let allIDs = shortcuts.map { $0.id }
+let uniqueIDs = Set(allIDs)
+check("No duplicate shortcut IDs", allIDs.count == uniqueIDs.count)
+
+// Missing metadata & invalid key/task values
+var hasMissingMetadata = false
+var hasInvalidValues = false
+for s in shortcuts {
+    if s.id.isEmpty || s.source.isEmpty || s.context.isEmpty {
+        hasMissingMetadata = true
+    }
+    if s.shortcut.isEmpty || s.action.isEmpty {
+        hasInvalidValues = true
+    }
+}
+check("No missing metadata (id, source, context)", !hasMissingMetadata)
+check("No invalid key/task values (shortcut, action)", !hasInvalidValues)
+
+// Dangling related IDs
+var hasDanglingRelatedIDs = false
+for s in shortcuts {
+    if s.notes.contains("Related: [") {
+        if let range = s.notes.range(of: "Related: [") {
+            let rest = s.notes[range.upperBound...]
+            if let endRange = rest.range(of: "]") {
+                let idsString = rest[..<endRange.lowerBound]
+                let relatedIDs = idsString.components(separatedBy: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+                for relatedID in relatedIDs {
+                    if !relatedID.isEmpty && !uniqueIDs.contains(relatedID) {
+                        print("    Dangling ID found: \(relatedID) in \(s.id)")
+                        hasDanglingRelatedIDs = true
+                    }
+                }
+            }
+        }
+    }
+}
+check("No dangling related IDs", !hasDanglingRelatedIDs)
+
+// Fewer than five entries per app
+let appsToCheck = ["Google Chrome", "ChatGPT for macOS", "Google Antigravity", "Pages", "Finder", "Spotify", "WhatsApp", "Preview", "Apple Mail"]
+var hasFewerThanFive = false
+for app in appsToCheck {
+    let count = shortcuts.filter { $0.context == app }.count
+    if count < 5 {
+        print("    App \(app) has fewer than 5 entries (\(count))")
+        hasFewerThanFive = true
+    }
+}
+check("All requested apps have at least 5 entries", !hasFewerThanFive)
 
 // ---------------------------------------------------------------------------
 // Summary
