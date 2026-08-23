@@ -1,9 +1,9 @@
 # Shortcut Coach — Claude Code Handoff
 
-**Prepared:** 2026-07-12 (America/Sao_Paulo)  
-**Repository:** `/Users/gabrielblacher/GitHub & Coding Projects/shortcut-coach`  
-**Writable alias used by Codex:** `/Users/gabrielblacher/Projects/shortcut-coach`  
-**Branch:** `feature/foundation-persistence`  
+**Prepared:** 2026-07-12 (America/Sao_Paulo)
+**Repository:** `/Users/gabrielblacher/GitHub & Coding Projects/shortcut-coach`
+**Writable alias used by Codex:** `/Users/gabrielblacher/Projects/shortcut-coach`
+**Branch:** `feature/foundation-persistence`
 **Current committed HEAD:** `830b19a5ffff0fbaf354f26485aabf71de8ee654` (`chore: restore protected local artifacts`)
 
 ## Mission

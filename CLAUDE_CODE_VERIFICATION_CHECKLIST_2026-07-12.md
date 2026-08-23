@@ -1,7 +1,7 @@
 # Shortcut Coach — Final Verification Checklist
 
-**Date:** 2026-07-12  
-**Repository:** `/Users/gabrielblacher/GitHub & Coding Projects/shortcut-coach`  
+**Date:** 2026-07-12
+**Repository:** `/Users/gabrielblacher/GitHub & Coding Projects/shortcut-coach`
 **Companion handoff:** `CLAUDE_CODE_HANDOFF_2026-07-12.md`
 
 Use this checklist against the final working tree. Record actual evidence beside each item. A successful build alone is not sufficient.
